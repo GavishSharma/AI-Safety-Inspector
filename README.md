@@ -169,12 +169,6 @@ Organized by:
 
 ---
 
-## 📄 License
-
-This project is developed for educational and research purposes as part of the AI First Hackathon.
-
----
-
 ## ⭐ Support
 
 If you found this project interesting, consider giving it a **⭐ Star** on GitHub!
