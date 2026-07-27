@@ -1,149 +1,333 @@
 # 🛡️ AI Safety Inspector
 
-> **An AI-powered Chrome Extension that analyzes Terms & Conditions and Privacy Policies, detects risky clauses, assigns a contract risk score, and simplifies legal jargon into actionable insights.**
+> **An AI-powered Chrome Extension that transforms complex legal agreements into transparent, explainable, and actionable insights.**
 
-## 📖 Overview
+<p align="center">
 
-AI Safety Inspector is a browser extension designed to help users understand lengthy **Terms & Conditions** and **Privacy Policies** before accepting them.
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Platform](https://img.shields.io/badge/Platform-Chrome%20Extension-blue)
+![Manifest](https://img.shields.io/badge/Manifest-V3-success)
+![AI](https://img.shields.io/badge/AI-Coming%20Soon-purple)
 
-Instead of spending valuable time reading complex legal documents, the extension leverages Artificial Intelligence to automatically identify potentially risky clauses, assess their impact, and present the information in a clear and user-friendly manner.
-
-Our objective is to empower users with **transparent, informed, and privacy-conscious digital consent**.
-
----
-
-## ✨ Features
-
-- 🤖 AI-powered semantic analysis of legal documents
-- 📄 Automatic extraction of Terms & Conditions and Privacy Policies
-- 🔍 Intelligent detection of high-risk clauses
-- 📊 Contract Risk Score (0–100)
-- ⚠️ Identification of:
-  - Data Sharing
-  - Hidden Fees
-  - Auto Renewal
-  - Liability Waivers
-  - Policy Changes
-  - User Rights Restrictions
-- 💬 Plain-language explanations for every flagged clause
-- 🛡️ Actionable recommendations before accepting agreements
+</p>
 
 ---
 
-## 🚀 How It Works
+## 📌 Problem Statement
+
+Every day, millions of users accept **Terms & Conditions** and **Privacy Policies** without reading them.
+
+Legal agreements are intentionally long, difficult to understand, and filled with technical jargon. As a result, users unknowingly agree to:
+
+- Third-party data sharing
+- Hidden subscription renewals
+- Liability waivers
+- Policy changes without notice
+- Restrictions on consumer rights
+
+AI Safety Inspector aims to bridge this gap by transforming lengthy legal documents into concise, explainable, and actionable insights — **before users click Accept**.
+
+---
+
+## 💡 Our Solution
+
+AI Safety Inspector is an intelligent Chrome Extension that analyses legal documents directly inside the browser.
+
+Instead of asking users to manually interpret hundreds of clauses, the extension automatically:
+
+1. Extracts the legal document from the webpage
+2. Cleans irrelevant content and noise
+3. Detects whether the page contains a legal agreement
+4. Processes the document using AI
+5. Identifies risky clauses by category
+6. Generates a **Contract Risk Score**
+7. Explains every detected risk in plain language
+8. Helps users make informed decisions before accepting
+
+---
+
+## 🔄 Live Workflow
 
 ```text
-Terms & Conditions / Privacy Policy
-                │
-                ▼
-      Document Extraction
-                │
-                ▼
-      AI Semantic Analysis
-                │
-                ▼
-       Risk Detection Engine
-                │
-                ▼
-      Contract Risk Scoring
-                │
-                ▼
-   Clause Explanation Engine
-                │
-                ▼
-      Safe Decision Support
+                 User
+                  │
+                  ▼
+          Chrome Extension
+                  │
+           Click "Scan Page"
+                  │
+                  ▼
+              popup.js
+          (UI Controller)
+                  │
+    chrome.tabs.sendMessage()
+                  │
+                  ▼
+             content.js
+          (Content Script)
+                  │
+       DOM Content Extraction
+     article → main → section → body
+                  │
+                  ▼
+       Text Processing Layer
+     cleanText() · detectLegalPage()
+                  │
+                  ▼
+         [Upcoming] AI Analysis Engine
+                  │
+                  ▼
+         [Upcoming] Risk Classification
+                  │
+                  ▼
+        [Upcoming] Recommendation Engine
+                  │
+                  ▼
+        [Upcoming] Interactive Dashboard
 ```
 
 ---
 
-## 🏗️ Project Architecture
+## 🏗️ System Architecture
 
 ```text
-Browser Extension
-        │
-        ▼
-Content Script
-        │
-        ▼
-Document Parser
-        │
-        ▼
-AI Processing Engine
-        │
-        ▼
-Risk Classification
-        │
-        ▼
-Risk Score Generator
-        │
-        ▼
-UI Dashboard
+                    Chrome Extension
+                           │
+          ┌────────────────┴────────────────┐
+          │                                 │
+       popup.js                        content.js
+    (UI Controller)               (Runs inside webpage)
+          │                                 │
+          └────────────────┬────────────────┘
+                           │
+                  Text Processing
+                 services/textProcessor.js
+                           │
+               [Upcoming] AI Analysis Engine
+                           │
+                 [Upcoming] Risk Classification
+                           │
+                [Upcoming] Recommendation Engine
+                           │
+                 [Upcoming] Interactive Dashboard
+```
+
+---
+
+## ⚙️ Engineering Workflow
+
+```text
+popup.js
+      │
+      ▼
+chrome.tabs.sendMessage({ action: "extractData" })
+      │
+      ▼
+content.js → extractPageData()
+      │
+      ├── extractText()
+      │       Tries selectors: article → main → section → body
+      │       Uses first element with >500 characters
+      │
+      ├── cleanText()
+      │       Removes extra whitespace and noise
+      │
+      ├── detectLegalPage()
+      │       Keyword matching against legal terms
+      │
+      └── extractMetadata()
+              Captures page title and URL
+      │
+      ▼
+Structured JSON Response
+      │
+      ▼
+popup.js renders results
+```
+
+### Engineering Decisions
+
+**Why Manifest V3?**
+- Improved security model and sandboxed execution
+- Future-proof Chrome Extension standard
+- Better background process management
+
+**Why `article → main → section → body`?**
+Instead of dumping the entire DOM, the extension prioritises semantic HTML containers. This maximises content signal quality while filtering out navigation bars, footers, and ads.
+
+**Why modular architecture?**
+Each layer has a single responsibility:
+- `popup.js` — UI only
+- `content.js` — DOM extraction and preprocessing
+- `services/textProcessor.js` — reusable text utilities
+- `background.js` — async tasks (upcoming)
+
+This makes the system easy to test, maintain, and scale into AI integration.
+
+---
+
+## 🚧 Current Progress
+
+### ✅ Phase 1 — Chrome Extension Foundation
+
+- [x] Manifest V3 configuration
+- [x] Popup UI (HTML + CSS + JS)
+- [x] Content Script setup
+- [x] Chrome Messaging (`popup.js` ↔ `content.js`)
+- [x] Smart DOM Extraction Engine (`article → main → section → body`)
+- [x] Metadata Extraction (title, URL, source element)
+- [x] Legal Page Detection (keyword-based)
+
+---
+
+### 🚧 Phase 2 — Document Processing
+
+- [x] Text Cleaning (whitespace normalization)
+- [x] Word Counter (`countWords()`)
+- [x] Text Processor Service (`services/textProcessor.js`)
+- [ ] Intelligent Sentence Chunking
+- [ ] Boilerplate Removal
+- [ ] Token Estimation for LLM input
+
+---
+
+### ⏳ Phase 3 — AI Integration
+
+- [ ] LLM API Integration (Gemini / OpenAI)
+- [ ] Prompt Engineering for legal analysis
+- [ ] Structured JSON Response Parser
+- [ ] Retry Logic for failed requests
+- [ ] Streaming Responses
+
+---
+
+### ⏳ Phase 4 — Risk Engine
+
+- [ ] Clause Classification by category
+- [ ] Risk Categories (Data Sharing, Hidden Fees, Auto Renewals, etc.)
+- [ ] Contract Risk Score (0–100)
+- [ ] Recommendation Engine
+
+---
+
+### ⏳ Phase 5 — Dashboard
+
+- [ ] Interactive Risk Meter
+- [ ] Highlighted Risky Clauses
+- [ ] Expandable Plain-Language Explanations
+- [ ] Scan History
+- [ ] Export Report (PDF / JSON)
+
+---
+
+## 📂 Repository Structure
+
+```text
+AI-Safety-Inspector/
+│
+├── manifest.json
+│       Extension configuration (Manifest V3)
+│
+├── popup.html
+│       User Interface
+│
+├── popup.css
+│       Popup Styling
+│
+├── popup.js
+│       Handles user interaction and renders results
+│
+├── content.js
+│       Executes inside webpages.
+│       Responsible for DOM extraction and preprocessing.
+│
+├── background.js
+│       Background service worker (reserved for async tasks)
+│
+├── services/
+│       └── textProcessor.js
+│               Shared text utilities:
+│               cleanText(), countWords(), splitIntoChunks()
+│
+└── icons/
+        Extension icon assets (16px, 48px, 128px)
+```
+
+---
+
+## 🗺️ Development Timeline
+
+```text
+Phase 1                 Phase 2              Phase 3 - 5
+──────────────────────  ───────────────────  ──────────────────────────
+✅ Extension Scaffold   🚧 Text Processing   ⏳ AI + Risk + Dashboard
+✅ DOM Extraction       🚧 Chunking
+✅ Chrome Messaging     ⏳ Token Estimation
+✅ Legal Detection
+✅ Metadata Extraction
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|------------|---------|
-| JavaScript | Extension Logic |
-| HTML5 | User Interface |
-| CSS3 | Styling |
-| Chrome Extension APIs | Browser Integration |
-| AI / LLM | Semantic Understanding |
-| NLP | Clause Analysis |
+| Layer | Technology | Purpose |
+|---|---|---|
+| Extension | Chrome Extension APIs (MV3) | Browser integration, scripting, messaging |
+| Frontend | HTML5 + CSS3 | Popup user interface |
+| Logic | JavaScript (ES6+) | DOM manipulation, messaging, utilities |
+| Communication | `chrome.tabs.sendMessage` | Popup ↔ Content Script messaging |
+| Text Processing | Vanilla JS | Cleaning, chunking, word counting |
+| AI Analysis | LLM API *(upcoming)* | Semantic understanding of legal text |
+| Risk Engine | NLP + Custom Logic *(upcoming)* | Clause classification and scoring |
 
 ---
 
-## 🎯 Risk Categories
+## 🚀 Installation
 
-The extension identifies multiple categories of contractual risks, including:
+> **Note:** The extension is currently in development. No public release yet.
 
-- 🔒 Privacy Risks
-- 📤 Third-Party Data Sharing
-- 💳 Hidden Charges
-- 🔄 Automatic Renewals
-- ⚖️ Liability Waivers
-- 📝 Policy Modifications
-- 🚫 User Rights Restrictions
+To run the development build locally:
 
----
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/your-username/AI-Safety-Inspector.git
+   ```
 
-## 📊 Risk Assessment
+2. Open Google Chrome and navigate to:
+   ```
+   chrome://extensions/
+   ```
 
-Each document is assigned a **Contract Risk Score (0–100)** based on:
+3. Enable **Developer Mode** (top right toggle).
 
-- Number of risky clauses
-- Severity of detected risks
-- Legal implications
-- Privacy exposure
-- Financial obligations
+4. Click **"Load Unpacked"** and select the project folder.
 
-The higher the score, the greater the potential contractual risk.
+5. The extension icon will appear in your Chrome toolbar.
+
+6. Navigate to any Terms & Conditions or Privacy Policy page and click **"Scan Current Page"**.
 
 ---
 
-## 💡 Why AI Safety Inspector?
+## 🔭 Upcoming Features
 
-Most internet users accept digital agreements without reading them because legal documents are:
-
-- Too long
-- Difficult to understand
-- Filled with legal jargon
-- Time-consuming to review
-
-AI Safety Inspector transforms these complex agreements into **simple, explainable, and actionable insights**, enabling users to make informed decisions before clicking **"Accept."**
-
----
-
-## 📌 Future Scope
-
-- Multi-language support
-- PDF agreement analysis
-- Mobile browser compatibility
-- Personalized privacy recommendations
-- AI-powered contract comparison
-- Enterprise compliance dashboard
+- 🤖 AI-powered semantic clause analysis (LLM integration)
+- 📊 Contract Risk Score (0–100)
+- ⚠️ Risk category breakdown:
+  - 🔒 Privacy Risks
+  - 📤 Third-Party Data Sharing
+  - 💳 Hidden Charges & Fees
+  - 🔄 Automatic Renewals
+  - ⚖️ Liability Waivers
+  - 📝 Unilateral Policy Modifications
+  - 🚫 User Rights Restrictions
+- 💬 Plain-language explanations for every flagged clause
+- 📄 PDF agreement analysis
+- 🌐 Multi-language support
+- 🗂️ Scan History
+- 📤 Export Report (PDF / JSON)
+- 📱 Mobile browser compatibility
+- 🏢 Enterprise compliance dashboard
 
 ---
 
@@ -151,17 +335,19 @@ AI Safety Inspector transforms these complex agreements into **simple, explainab
 
 **Team Name:** `coder.exe`
 
-- **Gavish Sharma** — AI & Project Lead
-- **Aashvi Nargotra** — Full Stack Developer
-- **Aaron Thomas** — UI/UX Designer
+| Name | Role |
+|---|---|
+| **Gavish Sharma** | AI & Project Lead |
+| **Aashvi Nargotra** | Full Stack Developer |
+| **Aaron Thomas** | UI/UX Designer |
 
 ---
 
 ## 🏆 Built For
 
-**AI First Hackathon – Summer School'26**
+**AI First Hackathon – Summer School '26**
 
-Organized by:
+Organised by:
 
 - IIT Jammu
 - Institute Incubation & Innovation Council (I3C)
@@ -169,6 +355,10 @@ Organized by:
 
 ---
 
-## ⭐ Support
+## 📄 License
 
-If you found this project interesting, consider giving it a **⭐ Star** on GitHub!
+This project is built for the AI First Hackathon. All rights reserved by **Team coder.exe**.
+
+---
+
+<p align="center">If you found this project interesting, consider giving it a ⭐ Star on GitHub!</p>
