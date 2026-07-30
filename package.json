@@ -1,0 +1,12 @@
+{
+  "name": "ai-safety-inspector",
+  "version": "1.0.0",
+  "description": "> **An AI-powered Chrome Extension that transforms complex legal agreements into transparent, explainable, and actionable insights.**",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
